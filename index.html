@@ -1051,7 +1051,7 @@
       <a href="#gpu">显卡内核</a>
       <a href="#long">长程任务</a>
       <a href="#code">代码智能体</a>
-      <a href="#wear">具身智能</a>
+      <a href="#wear">物理AI</a>
       <a href="#answer">学科问答</a>
       <a href="#exam">公开基准</a>
       <a href="#scene">场景仿真</a>
@@ -1410,6 +1410,54 @@
         <div><dt>供给</dt><dd>按需定制生产</dd></div>
       </dl>
     </article>
+
+    <article id="assay">
+      <h3>湿实验测量</h3>
+      <p class="lede">抗原与抗体的实测记录，用于性质预测和候选排序</p>
+      <div class="bench"><span>对标</span><div>
+        <p><a href="https://proteingym.org/" target="_blank" rel="noopener">ProteinGym</a></p>
+      </div></div>
+      <dl>
+        <div><dt>判定标准</dt><dd>测量值与实验条件、重复和质控逐项对照</dd></div>
+        <div><dt>难度</dt><dd>保留阴性、未检出、重复不一致和失败批次</dd></div>
+        <div><dt>用途</dt><dd>由序列预测结合、表达、活性与稳定性，并给候选排序</dd></div>
+        <div><dt>交付内容</dt><dd>序列、靶点、实验条件、测量值与不确定度、质控、拟合曲线和原始文件</dd></div>
+        <div><dt>覆盖范围</dt><dd>结合动力学与亲和力约 6 千条，表达量约 80 万条，活性约 30 万条，热稳定性约 30 万条。抗原-抗体结合 65,077 对，含常规双链、scFv 与 VHH。另含抗体结合、突变效应、结构与位点的标注任务</dd></div>
+        <div><dt>供给</dt><dd>现成目录可交付，也可按靶点或测定项定制</dd></div>
+      </dl>
+    </article>
+
+    <article id="biotask">
+      <h3>科研任务<span class="env-tag">可直接运行</span></h3>
+      <p class="lede">在可运行环境里完成生物数据分析和文献证据整理，由测试验收</p>
+      <div class="bench"><span>对标</span><div>
+        <p><a href="https://github.com/Future-House/BixBench" target="_blank" rel="noopener">BixBench</a></p>
+        <p><a href="https://osu-nlp-group.github.io/ScienceAgentBench/" target="_blank" rel="noopener">ScienceAgentBench</a></p>
+      </div></div>
+      <dl>
+        <div><dt>判定标准</dt><dd>以测试结果验收</dd></div>
+        <div><dt>用途</dt><dd>生物数据分析、文献证据综合、统计与可视化、实验结果解释</dd></div>
+        <div><dt>交付内容</dt><dd>任务说明、输入数据、执行环境、输出约定和验证器，以 Harbor 格式交付</dd></div>
+        <div><dt>覆盖范围</dt><dd>真实生物数据分析、实验方案与图表、模拟计算和跨步骤科研工作流</dd></div>
+        <div><dt>供给</dt><dd>按需持续生产</dd></div>
+      </dl>
+    </article>
+
+    <article id="biotrace">
+      <h3>科研轨迹</h3>
+      <p class="lede">记录专家与模型完成科学分析的全过程，含纠错和回退</p>
+      <div class="bench"><span>对标</span><div>
+        <p><a href="https://github.com/Future-House/BixBench" target="_blank" rel="noopener">BixBench</a></p>
+        <p><a href="https://osu-nlp-group.github.io/ScienceAgentBench/" target="_blank" rel="noopener">ScienceAgentBench</a></p>
+      </div></div>
+      <dl>
+        <div><dt>判定标准</dt><dd>关键步骤可核验，全程可回放</dd></div>
+        <div><dt>用途</dt><dd>行为模仿、过程监督，以及失败后的方法修正</dd></div>
+        <div><dt>交付内容</dt><dd>交互、工具调用、观察、阶段产物、专家纠错和最终结果</dd></div>
+        <div><dt>覆盖范围</dt><dd>专家完整示范、专家与模型协作、模型自主探索，以及替代分析路径和过程偏好</dd></div>
+        <div><dt>供给</dt><dd>按需定制生产</dd></div>
+      </dl>
+    </article>
   </section>
 
   <section class="chapter dark" id="control">
@@ -1591,7 +1639,7 @@
 
   <section class="chapter light" id="wear">
     <h2>08</h2>
-    <p class="chapter-line">具身智能</p>
+    <p class="chapter-line">物理AI</p>
 
     <article id="camera">
       <h3>可穿戴设备</h3>
@@ -1622,6 +1670,18 @@
         <div><dt>供给</dt><dd>数据格式按目标平台定制生产</dd></div>
       </dl>
     </article>
+
+    <article id="labvideo">
+      <h3>实验操作</h3>
+      <p class="lede">实验台操作的视频，画面与步骤、仪器和结果对齐</p>
+      <dl>
+        <div><dt>判定标准</dt><dd>片段起止与步骤标签、事件和结果一致</dd></div>
+        <div><dt>用途</dt><dd>步骤识别、视频问答、异常判断和操作学习</dd></div>
+        <div><dt>交付内容</dt><dd>视频、时间范围、描述、事件、步骤标签、对象和结果，并附采集参数</dd></div>
+        <div><dt>覆盖范围</dt><dd>实验操作与仪器使用，含第一视角、多视角、异常和纠错，以及大肠杆菌转接与培养</dd></div>
+        <div><dt>供给</dt><dd>现成片段可交付，也可按实验流程定制</dd></div>
+      </dl>
+    </article>
   </section>
 
   <section class="chapter dark" id="answer">
@@ -1639,6 +1699,9 @@
         <p><a href="https://mmmu-benchmark.github.io/" target="_blank" rel="noopener">MMMU</a></p>
         <p><a href="https://critpt.com" target="_blank" rel="noopener">CritPt</a></p>
         <p><a href="https://arxiv.org/abs/2611.06910" target="_blank" rel="noopener">FrontierPhysics</a></p>
+        <p><a href="https://github.com/mandyyyyii/scibench" target="_blank" rel="noopener">SciBench</a></p>
+        <p><a href="https://github.com/Future-House/LAB-Bench" target="_blank" rel="noopener">LAB-Bench</a></p>
+        <p><a href="https://openai.com/index/frontierscience/" target="_blank" rel="noopener">FrontierScience</a></p>
       </div></div>
       <dl>
         <div><dt>判定标准</dt><dd>唯一标准答案，附解题过程</dd></div>
@@ -1646,6 +1709,22 @@
         <div><dt>用途</dt><dd>研究级科学推理，含图表与多模态题</dd></div>
         <div><dt>交付内容</dt><dd>题目、标准答案、推导步骤、知识点与难度标注，经第二位专家独立盲审</dd></div>
         <div><dt>覆盖范围</dt><dd>物理、化学、生物、数学；含计算与工具辅助推理、工程约束下的定量设计，延伸至前沿理论研究，并包括科学与生命科学</dd></div>
+        <div><dt>供给</dt><dd>按需定制生产</dd></div>
+      </dl>
+    </article>
+
+    <article id="rubric">
+      <h3>科学评分</h3>
+      <p class="lede">专家对开放式科学回答的判断，写成可执行的评分条目</p>
+      <div class="bench"><span>对标</span><div>
+        <p><a href="https://openai.com/index/frontierscience/" target="_blank" rel="noopener">FrontierScience</a></p>
+        <p><a href="https://github.com/Future-House/LAB-Bench" target="_blank" rel="noopener">LAB-Bench</a></p>
+      </div></div>
+      <dl>
+        <div><dt>判定标准</dt><dd>按条目给分，每条有得分条件和权重</dd></div>
+        <div><dt>用途</dt><dd>开放式回答、研究方案和科学产物的分项评价，以及奖励建模与裁判校准</dd></div>
+        <div><dt>交付内容</dt><dd>任务、输入数据、评分条目、得分条件、权重、判分示例和参考回答</dd></div>
+        <div><dt>覆盖范围</dt><dd>科学正确性、证据充分性、方案完整性、结果解释、方法合理性、必要对照和不确定性</dd></div>
         <div><dt>供给</dt><dd>按需定制生产</dd></div>
       </dl>
     </article>
