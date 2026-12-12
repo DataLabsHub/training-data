@@ -1060,6 +1060,8 @@
   <div class="nav-cluster">
     <div class="nav-links" id="nav-links">
       <a href="#pretrain">预训练数据采集</a>
+      <a href="#film">代码成片</a>
+      <a href="#game">游戏</a>
       <a href="#fin">金融法律医疗生物</a>
       <a href="#control">电脑控制</a>
       <a href="#eng">工程软件</a>
@@ -1380,8 +1382,78 @@
     </article>
   </section>
 
-  <section class="chapter light" id="fin">
+  <section class="chapter light" id="film">
     <h2>02</h2>
+    <p class="chapter-line">代码成片</p>
+
+    <article id="rebuild">
+      <h3>参照复刻<span class="env-tag">可直接运行</span></h3>
+      <p class="lede">对照参考成片写代码并渲染，按物体的外观、空间、时间和动态给分</p>
+      <div class="bench"><span>对标</span><div>
+        <p><a href="https://frontiervideo.github.io/" target="_blank" rel="noopener">FrontierVideo</a></p>
+      </div></div>
+      <dl>
+        <div><dt>判定标准</dt><dd>在固定环境里分别渲染参考工程和提交工程，按物体分段比较，不比较整帧像素。先确认物体是否出现，再评外观、空间、时间和动态。代码不同而结果相同，得分相同。物体缺失则该物体各项为 0，权重仍计入。误差超过容差记 0 分，否则按满分 100 分的剩余比例计。空白、静止和注入的故障必须失分；只错时间则只扣时间；满足要求的另一种做法保留得分</dd></div>
+        <div><dt>难度</dt><dd>每题一次尝试，限时 6 小时，事后按存档重判</dd></div>
+        <div><dt>用途</dt><dd>训练代码智能体完成专业视频制作中的画面复刻、素材剪辑、运动合成和三维运镜</dd></div>
+        <div><dt>交付内容</dt><dd>可编辑工程和它渲染出的成片，并附制作要求、参考成片、物体清单、可用素材和运行环境。评分计划在运行前固定。参考数值、容差和权重留在评分侧。物体权重默认 1，核心或难点为 2，两者都占则为 3。可选素材含实拍、音频和三维资产</dd></div>
+        <div><dt>覆盖范围</dt><dd>题量按五种能力均分，各 200 题，共 1000 题，各占总分五分之一。此处覆盖其中四种，共 800 题：画面复刻、素材剪辑、运动合成、三维运镜。成片用途含宣传、新闻、教育、教程、分析、叙事、艺术和回顾。运动含平移、缩放、形变、遮罩、弹性、错落、循环、跟随、交接、遮挡和连续</dd></div>
+        <div><dt>供给</dt><dd>此处 800 题，还会持续增加</dd></div>
+      </dl>
+    </article>
+
+    <article id="screen">
+      <h3>按稿成片<span class="env-tag">可直接运行</span></h3>
+      <p class="lede">按文字简报写代码并渲染新成片，按条目判定，不与唯一参考工程比对</p>
+      <div class="bench"><span>对标</span><div>
+        <p><a href="https://frontiervideo.github.io/" target="_blank" rel="noopener">FrontierVideo</a></p>
+      </div></div>
+      <dl>
+        <div><dt>判定标准</dt><dd>多模态裁判按原速观看连续片段，每条准则只判通过或失败。任务分是外观、空间、时间和动态四组通过率的平均，四组等权。符合条目的任何设计都通过。整片工艺另由人工评价，不计入任务分。空白、静止和注入的故障必须失分；简报留出的做法保留得分</dd></div>
+        <div><dt>难度</dt><dd>每题一次尝试，限时 6 小时。简报写死内容、动作、转场和每镜时点，画法可以开放</dd></div>
+        <div><dt>用途</dt><dd>从简报直接制作新成片，覆盖脚本到成片的实现</dd></div>
+        <div><dt>交付内容</dt><dd>可编辑工程和它渲染出的成片，并附简报、可选素材和运行环境。评分准则在运行前固定，每条含对象、范围和通过条件。参考工程只证明简报做得到，不作为唯一答案</dd></div>
+        <div><dt>覆盖范围</dt><dd>脚本实现 200 题，与其余四种能力题量相同。五种能力共 1000 题，各占总分五分之一。同一题可要求多套画风、固定构图，以及贯穿全片的主体。成片用途含宣传、新闻、教育、教程、分析、叙事、艺术和回顾。运动含平移、缩放、形变、遮罩、弹性、错落、循环、跟随、交接、遮挡和连续</dd></div>
+        <div><dt>供给</dt><dd>此处 200 题，还会持续增加</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <section class="chapter dark" id="game">
+    <h2>03</h2>
+    <p class="chapter-line">游戏</p>
+
+    <article id="uegames">
+      <h3>虚幻引擎游戏<span class="env-tag">可直接运行</span></h3>
+      <p class="lede">全量约 2 TB。限时用 C++ 做出可独立运行的完整游戏，按录屏里看得见的事实评分</p>
+      <dl>
+        <div><dt>规模</dt><dd>全量约 2 TB，含游戏本体、参考录屏和实玩视频</dd></div>
+        <div><dt>判定标准</dt><dd>视觉模型按细则逐条判定，并给出片段与时间点；正权重加分、负权重扣分，分数为 0 到 1</dd></div>
+        <div><dt>难度</dt><dd>4 小时内交出 Linux 打包版，验证器限时 90 分钟。须带自动演示，键鼠输入须有真实响应，否则记 0 分</dd></div>
+        <div><dt>样例成绩</dt><dd>NOCTURNE 两次都是 0.0000。UPDRAFT 为 0.4340 和 0.6792。Isla Verdugo 为 0.2346 和 0.2469</dd></div>
+        <div><dt>评测</dt><dd>1280×720、Vulkan、固定 30 帧。录屏分四段：自动演示、两次无输入基线、一段脚本化键鼠。有输入与无输入的画面差必须大于两次无输入彼此的差。裁判模型锁定为 gemini-3.1-pro-preview。量产任务为 3 票、温度 0.7；三个样例保留早期的 5 票、温度 1.0</dd></div>
+        <div><dt>用途</dt><dd>游戏制作的长流程训练，覆盖潜入、跑酷和回合制战术</dd></div>
+        <div><dt>交付内容</dt><dd>需求说明、评分细则、验证器、标准答案，以及真实跑分轨迹、奖励和裁判报告</dd></div>
+        <div><dt>覆盖范围</dt><dd>三个官方样例，也是 1,625 个量产任务的模板。NOCTURNE：夜间别墅潜入，四份记录拼出保险库密码，UE 5.8，12 组 57 条，正权重 89。UPDRAFT：三条屋顶赛道的第一人称计时跑酷，UE 5.5，8 组 51 条。Isla Verdugo：飓风中的回合制小队战术，敌人先公开下一步，UE 5.8，7 组 49 条</dd></div>
+        <div><dt>供给</dt><dd>全量约 2 TB。另有 305 个样例文件、6 次真实跑分、16 个历史参考范例，供查看任务和评测记录；样例不在 main 与 delivery 分支。量产任务按规模另计</dd></div>
+      </dl>
+    </article>
+
+    <article id="gamecot">
+      <h3>三维游戏轨迹</h3>
+      <p class="lede">一份 Gemini 4 Neon 的完整解题记录，含 CoT、工具调用和来回修改</p>
+      <dl>
+        <div><dt>判定标准</dt><dd>关键步骤可回放，CoT 与工具调用按轮对齐</dd></div>
+        <div><dt>用途</dt><dd>过程监督，以及游戏内识别、浮窗和计时的长程实现</dd></div>
+        <div><dt>交付内容</dt><dd>会话全文、逐轮记录、CoT 和阶段结论。输入约 115 万 token，输出约 30 万。工具调用 277 次：写文件 74、改文件 64、执行命令 46、读文件 42</dd></div>
+        <div><dt>覆盖范围</dt><dd>一场连续会话，13 轮、93 次模型调用、397 步，模型为 gemini-4-neon-xhigh。依次处理现有技术、打包与识别和配置、更简单的部署、改用 C# 后的精度、游戏上的半透明浮窗、实现与启动、浮窗不可见、冷却卡住与按图像识别、主动播报与对局计时、同名技能改判与分组、配置移到主界面且浮窗可拉伸、Docker 部署</dd></div>
+        <div><dt>供给</dt><dd>现货，一份完整轨迹</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <section class="chapter light" id="fin">
+    <h2>04</h2>
     <p class="chapter-line">金融法律医疗生物</p>
 
     <article id="clinical">
@@ -1486,7 +1558,7 @@
   </section>
 
   <section class="chapter dark" id="control">
-    <h2>03</h2>
+    <h2>05</h2>
     <p class="chapter-line">电脑控制</p>
 
     <article id="ground">
@@ -1537,7 +1609,7 @@
   </section>
 
   <section class="chapter light" id="eng">
-    <h2>04</h2>
+    <h2>06</h2>
     <p class="chapter-line">工程软件</p>
 
     <article id="pro">
@@ -1557,7 +1629,7 @@
   </section>
 
   <section class="chapter dark" id="gpu">
-    <h2>05</h2>
+    <h2>07</h2>
     <p class="chapter-line">显卡内核</p>
 
     <article id="kernel">
@@ -1577,7 +1649,7 @@
   </section>
 
   <section class="chapter light" id="long">
-    <h2>06</h2>
+    <h2>08</h2>
     <p class="chapter-line">长程任务</p>
 
     <article id="session">
@@ -1601,7 +1673,7 @@
   </section>
 
   <section class="chapter dark" id="code">
-    <h2>07</h2>
+    <h2>09</h2>
     <p class="chapter-line">代码智能体</p>
 
     <article id="repo">
@@ -1663,7 +1735,7 @@
   </section>
 
   <section class="chapter light" id="wear">
-    <h2>08</h2>
+    <h2>10</h2>
     <p class="chapter-line">物理AI</p>
 
     <article id="camera">
@@ -1710,7 +1782,7 @@
   </section>
 
   <section class="chapter dark" id="answer">
-    <h2>09</h2>
+    <h2>11</h2>
     <p class="chapter-line">学科问答</p>
 
     <article id="derive">
@@ -1775,7 +1847,7 @@
   </section>
 
   <section class="chapter light" id="exam">
-    <h2>10</h2>
+    <h2>12</h2>
     <p class="chapter-line">公开基准</p>
 
     <article id="shelf">
@@ -1801,7 +1873,7 @@
   </section>
 
   <section class="chapter dark" id="scene">
-    <h2>11</h2>
+    <h2>13</h2>
     <p class="chapter-line">场景仿真</p>
 
     <article id="sim">
@@ -1818,7 +1890,7 @@
   </section>
 
   <section class="chapter light" id="other">
-    <h2>12</h2>
+    <h2>14</h2>
     <p class="chapter-line">其他</p>
 
     <article id="rest">
@@ -1920,7 +1992,9 @@ if (window.markNav) window.markNav();
       { label: "Blender", pack: "blender" },
       { label: CATALOG, html: "samples/raw/ego.html" }
     ]},
-    rest: { title: "测绘与制造", sources: [{ label: "测绘与制造", html: "samples/raw/room.html" }] }
+    rest: { title: "测绘与制造", sources: [{ label: "测绘与制造", html: "samples/raw/room.html" }] },
+    uegames: { title: "虚幻引擎游戏", sources: [{ label: "官方样例", html: "samples/raw/uegames.html" }] },
+    gamecot: { title: "三维游戏轨迹", sources: [{ label: "解题记录", html: "samples/raw/gamecot.html" }] }
   };
   // Heading shown inside each expanded folder, keyed by pack and folder path ("" = loose files).
   var GROUP_TITLE = {

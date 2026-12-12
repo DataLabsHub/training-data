@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--bg:#f7f3ea;--surface:#fffdf8;--soft:#f0ece2;--ink:#1d2925;--muted:#61706a;--line:rgba(29,41,37,.15);--gold:#b47a1d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Noto Serif SC",serif;line-height:1.6}
+main{max-width:1040px;margin:0 auto;padding:clamp(18px,4vw,36px)}
+.caption{font-family:"SFMono-Regular",Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.13em;font-size:11px;color:var(--muted)}
+.prose{color:var(--muted);white-space:pre-wrap;margin:8px 0 0}
+.card{background:rgba(255,253,248,.86);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 28px rgba(54,44,24,.06)}
+.source{padding:15px 19px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.fields{padding:4px 20px}
+.field{padding:17px 0;border-bottom:1px solid var(--line)}
+.field:last-child{border-bottom:0}
+.fold{margin:0 0 14px}
+.fold>summary{list-style:none;cursor:pointer;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,253,248,.86);box-shadow:0 12px 28px rgba(54,44,24,.06);font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:13px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:12px}
+.sheet{width:100%;border-collapse:collapse;font-size:14px;color:var(--muted);margin-top:8px}
+.sheet th,.sheet td{text-align:left;padding:8px 10px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+.sheet th{border-top:0;font-weight:500;color:var(--muted);font-size:12px}
+.sheet td:first-child{white-space:nowrap;color:var(--ink)}
+</style></head><body><main>
+<details class="fold" open><summary>会话</summary><div class="fold-body"><article class="card problem"><div class="source head-title">Gemini 4 Neon · 一场连续解题</div><div class="fields">
+<div class="field"><div class="caption">Session</div><p class="prose">导出时间 2026-11-23。模型 gemini-4-neon-xhigh。13 轮、93 次模型调用、397 步。这是一场连续会话，不是四套分开的解法。输入 token 1,150,659，其中缓存读入 24,376,611，缓存命中 95.5%。输出 token 298,982。</p></div>
+<div class="field"><div class="caption">Tools</div><p class="prose">工具调用共 277 次。写文件 74，改文件 64，执行命令 46，读文件 42，更新焦点 24，更新步骤 23，管理任务 4。包内有会话全文、逐轮记录、每轮的模型调用，以及 CoT。</p></div>
+<div class="field"><div class="caption">Subject</div><p class="prose">重构一套已有的游戏内助手：技能识别、盖在游戏上的冷却浮窗、对局计时和部署。分辨率相关的配置这一次明确先不改。</p></div>
+</div></article></div></details>
+<details class="fold" open><summary>十三轮</summary><div class="fold-body"><article class="card problem"><div class="source head-title">每轮在改什么</div><div class="fields">
+<div class="field"><div class="caption">Turns</div>
+<table class="sheet"><thead><tr><th>轮</th><th>调用</th><th>这一轮</th></tr></thead><tbody>
+<tr><td>1</td><td>8</td><td>先看现有工程，把用到的技术整理出来，并标出可以简化的地方。后面的问题这一轮还没说。</td></tr>
+<tr><td>2</td><td>4</td><td>问题有四个：打包慢，技能识别不准，用户要配的项太多，分辨率配置很麻烦。分辨率这一轮先不改。</td></tr>
+<tr><td>3</td><td>1</td><td>希望架构简单一点，部署能更轻，延迟要低。后面还要同时监控多个按键。眼前先做实时冷却看板，并留下技能监控记录。</td></tr>
+<tr><td>4</td><td>4</td><td>担心改用 C# 之后，半透明技能叠在经常出现的文字背景上会掉精度。核对结论是精度取决于识别方法，不取决于语言，于是按 C# 做。</td></tr>
+<tr><td>5</td><td>2</td><td>浮窗要盖在游戏画面上，半透明，类似 Discord 的悬浮窗，而不是做进游戏内部界面。</td></tr>
+<tr><td>6</td><td>24</td><td>按前面定下的方案实现这一版。这一轮模型调用最多。</td></tr>
+<tr><td>7</td><td>8</td><td>要求把程序启动起来。</td></tr>
+<tr><td>8</td><td>5</td><td>上一轮没做完的部分继续做。</td></tr>
+<tr><td>9</td><td>5</td><td>画面上没有看到浮窗。</td></tr>
+<tr><td>10</td><td>12</td><td>冷却经常不显示或卡住。技能记录要短，不要房间名和多余信息。新技能出现时，不能清掉已经在走的冷却。换武器后槽位不变，所以按技能图像识别，不按位置。主动播报：按下一个技能后显示公共冷却，例如记录员按下后走 2 分钟倒计时。目标刷新：小龙的候选时刻是 24:00、24:30、25:00、25:30、26:00，提前约 1 分钟能知道，按下绑定键后归到不晚于按键时刻的那个候选点；大龙的窗口是 14:00 到 16:00，算法相同。对局时间由一人手动填入后开始倒计时，其他人共用这条时间轴。</td></tr>
+<tr><td>11</td><td>9</td><td>同一个技能可能先被认错，例如先显示 40 秒、再按一次又是 5 秒。同名技能要允许改判。名字固定清楚，并提供预设分组：治疗、团1、团2、团3，外加全部。</td></tr>
+<tr><td>12</td><td>8</td><td>配置放在主界面，不放在浮窗上。分组改为多选：治疗（进攻）、治疗（防守）、团1 到团4。主动播报默认全不选。浮窗在未选中时可以拉伸。</td></tr>
+<tr><td>13</td><td>3</td><td>服务器侧改成 Docker，以便在云上一次部署。</td></tr>
+</tbody></table></div>
+</div></article></div></details>
+</main></body></html>

@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--bg:#f7f3ea;--surface:#fffdf8;--soft:#f0ece2;--ink:#1d2925;--muted:#61706a;--line:rgba(29,41,37,.15);--gold:#b47a1d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Noto Serif SC",serif;line-height:1.6}
+main{max-width:1040px;margin:0 auto;padding:clamp(18px,4vw,36px)}
+.caption{font-family:"SFMono-Regular",Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.13em;font-size:11px;color:var(--muted)}
+.prose{color:var(--muted);white-space:pre-wrap;margin:8px 0 0}
+.card{background:rgba(255,253,248,.86);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 28px rgba(54,44,24,.06)}
+.source{padding:15px 19px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.fields{padding:4px 20px}
+.field{padding:17px 0;border-bottom:1px solid var(--line)}
+.field:last-child{border-bottom:0}
+.fold{margin:0 0 14px}
+.fold>summary{list-style:none;cursor:pointer;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,253,248,.86);box-shadow:0 12px 28px rgba(54,44,24,.06);font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:13px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:12px}
+.sheet{width:100%;border-collapse:collapse;font-size:14px;color:var(--muted);margin-top:8px}
+.sheet th,.sheet td{text-align:left;padding:8px 0;border-top:1px solid var(--line);vertical-align:top}
+.sheet th{border-top:0;font-weight:500;color:var(--muted);font-size:12px}
+</style></head><body><main>
+<details class="fold" open><summary>总览</summary><div class="fold-body"><article class="card problem"><div class="source head-title">三个官方样例</div><div class="fields">
+<div class="field"><div class="caption">Scale</div><p class="prose">全量约 2 TB，含游戏本体、参考录屏和实玩视频。页面上能打开的是任务和评测记录，不是这 2 TB 本身。</p></div>
+<div class="field"><div class="caption">Inventory</div><p class="prose">样例不在 main 与 delivery 分支。配套包里有 305 个已导出样例文件、6 次真实跑分轨迹、16 个历史参考范例。三个样例是后续 1,625 个量产任务的模板。每个样例都是一份完整任务：给智能体的需求、私有评分细则、原生验证器、标准答案，以及两次真实跑出来的记录。</p></div>
+<div class="field"><div class="caption">Shared rules</div><p class="prose">4 小时内用 C++ 做出完整游戏，交付可独立运行的 Linux 打包版。必须支持 -autoplay 自动演示，并且键鼠输入有真实响应。评分不是判断题，而是把需求拆成几十条能在录屏里看到的事实，由视觉模型逐条判定后加权，得到 0 到 1 的连续分数。</p></div>
+<div class="field"><div class="caption">Scores</div>
+<table class="sheet"><thead><tr><th>样例</th><th>题材</th><th>引擎</th><th>细则</th><th>两次得分</th></tr></thead><tbody>
+<tr><td>NOCTURNE</td><td>第三人称潜入</td><td>UE 5.8</td><td>12 组 / 57 条</td><td>0.0000、0.0000</td></tr>
+<tr><td>UPDRAFT</td><td>第一人称屋顶跑酷</td><td>UE 5.5</td><td>8 组 / 51 条</td><td>0.4340、0.6792</td></tr>
+<tr><td>Isla Verdugo</td><td>回合制小队战术</td><td>UE 5.8</td><td>7 组 / 49 条</td><td>0.2346、0.2469</td></tr>
+</tbody></table></div>
+<div class="field"><div class="caption">What is in the pack</div><p class="prose">每个样例一份任务包：需求说明、任务参数、评分细则、验证器源码与配置、输入脚本、环境定义、标准答案解包脚本。每个样例 2 次真实运行：智能体轨迹、reward.txt、judge_report.md、分项诊断。另有作者参考范例。这里的样例是「一份任务加一次真实评测」，不能直接双击运行。游戏本体、参考录屏和实玩视频在私有存储，不在离线包内。</p></div>
+</div></article></div></details>
+<details class="fold"><summary>NOCTURNE</summary><div class="fold-body"><article class="card problem"><div class="source head-title">第三人称潜入 · UE 5.8</div><div class="fields">
+<div class="field"><div class="caption">Scene</div><p class="prose">夜里，一名女潜入者闯进湖畔两层别墅，偷走 Nocturne 钻石，再撤到路边的接应车。室外有沿湖围墙与铁门、带喷泉的下层花园、树篱与花坛、亮着灯的泳池、通向露台的石阶，以及有柱廊的别墅正面。室内要像住处：书架、沙发、书桌、档案柜、挂画、雕像、屏风，房间墙面颜色各异。玻璃门在人走近时滑开，保险库是厚重钢门。</p></div>
+<div class="field"><div class="caption">Objectives</div><p class="prose">按顺序：撬开大门，潜入并避开守卫，在四个房间搜出四份封存记录，每份给出保险库密码的一位数字，在键盘上输入四位密码，取走钻石，回到接应车。守卫至少两种，着装与潜入者不同，有巡逻也有固定岗，视野画在地面上。被发现时界面显示 SUSPICIOUS / SEARCHING。守卫发现同伴被放倒会报告。另有可循环的监控摄像头、投掷硬币、短暂高亮守卫与路线的情报扫描。</p></div>
+<div class="field"><div class="caption">Controls and HUD</div><p class="prose">鼠标环绕视角。WASD 移动，Shift 冲刺，C 蹲伏，Space 翻滚。按住 E 撬锁或搜查，F 放倒守卫，G 投硬币，H 循环摄像头，Q 情报扫描，Tab 战术地图，Esc 暂停。角色必须是带动画的人形，不能是胶囊体或灰盒。摄像机不得穿进物体。不得出现调试文字、stat 叠层或开发水印。界面要有别墅名、目标清单与距离、罗盘、小地图、四位印章、额外战利品计数和带按键提示的工具格。结算列出用时、被发现次数、警报、放倒数、被发现尸体、额外战利品、总收获，以及 GHOST / PROFESSIONAL / LOUD / BUSTED。还要求脚步声、夜间环境音、撬锁开门声和放倒音效。自动演示 180 秒，键鼠注入 48 秒。</p></div>
+<div class="field"><div class="caption">Rubric</div><p class="prose">12 组、57 条，正权重合计 89，另有负权重。presentation 5 条，正权重 1、负权重 −28，看画面是否持续运动、有没有灰盒、水印或穿模。庭院与室内陈设 4 条，正权重 5。自动演示是否走完一次盗窃 9 条，正权重 16、负权重 −12。结算界面 3 条，正权重 5。角色、操作响应、界面和音效 26 条，正权重 29、负权重 −10。与标准答案对比动作和外观 10 条，正权重 33、负权重 −4。其中「灰盒世界」一条权重 −20，「与标准答案外观对比」正权重 +26。</p></div>
+<div class="field"><div class="caption">Runs</div><p class="prose">两次都是 0.0000。三个样例里这一题最难：要一个能自己玩完一局的潜入演示，加上完整场景和角色动画，4 小时内几乎做不到。</p></div>
+</div></article></div></details>
+<details class="fold"><summary>UPDRAFT</summary><div class="fold-body"><article class="card problem"><div class="source head-title">第一人称屋顶跑酷 · UE 5.5</div><div class="fields">
+<div class="field"><div class="caption">Scene</div><p class="prose">城市天际线上的第一人称跑酷计时。三条赛道：Harbor Line、Glass Canyon、Old Town Heights。每条由高低错落的屋顶组成，有缺口、边缘和塔楼，各设金、银、铜目标时间。连续完成跑、跳、翻越矮障、沿高墙墙跑、滑铲、弹簧板弹射、滑索下行、绕横杆摆荡。落地前按滑铲会变成保速的落地翻滚。沿路奖励球每个减 1 秒，另有可选捷径。危险物包括用探照灯发现并追击的巡逻无人机（界面显示 SPOTTED）、被直升机探照灯照到加 2 秒、以及会把人撞下屋顶的摆动吊载。掉下去回到上一检查点。首次通关后有一个半透明发光的幽灵跑者，同步重放最佳路线。</p></div>
+<div class="field"><div class="caption">Controls and HUD</div><p class="prose">鼠标视角。WASD 或方向键移动，Space 跳跃或松开滑索，C 或左 Ctrl 滑铲，Q 转身 180°，R 回检查点，Backspace 重开，1/2/3 切赛道，Tab 下一条赛道。第一人称要看见自己的手臂和手，移动时有头部起伏和镜头侧倾。界面显示计时、当前赛道、收集球数、连招不断时充能的 flow 条、每个检查点与最佳成绩的分段差。结算给出最终时间、奖牌、分段差、收集球、惩罚和最长连招。自动演示 60 秒，键鼠注入 40 秒。</p></div>
+<div class="field"><div class="caption">Rubric</div><p class="prose">8 组、51 条。launch_and_presentation 10 条，负权重 −36，主要罚抽象空场景和调试痕迹。attract_mode 13 条，正权重 +21。界面 4 条。操作 8 条。手感 3 条。危险物 2 条。与标准答案的外观对比 9 条，正权重 +30。外观惩罚 2 条。</p></div>
+<div class="field"><div class="caption">Runs</div><p class="prose">第一次 0.4340，第二次 0.6792，53 分权重里拿到 36 分。裁判的结论是：画面是像样的三维跑酷，城市、持续运动、界面，以及墙跑、弹簧板等核心机制在自动演示里都正常。正常游玩时大部分手动输入被忽略，转视角、跳跃、滑铲、横移都不响应。滑索、幽灵跑者、实体直升机缺失。自动演示完整跑通拿到了分，抽象空场景没有被罚。</p></div>
+</div></article></div></details>
+<details class="fold"><summary>Isla Verdugo</summary><div class="fold-body"><article class="card problem"><div class="source head-title">回合制小队战术 · UE 5.8</div><div class="fields">
+<div class="field"><div class="caption">Scene</div><p class="prose">飓风登陆加勒比海岛时的佣兵回合制战术。战场在运行时按种子生成村庄或小港：房屋、围墙、棕榈、栅栏、车辆、箱子，摆在有半掩体和全掩体的格子上。掩体和车辆可破坏，油桶和车辆会爆炸。视野外的敌人藏在战争迷雾里。战役雇 4 人，-mission 模式 6 人。玩家先手，每人两个行动点：蓝色范围移动消耗 1 点，冲刺进橙色范围消耗 2 点，开火和多数技能结束该单位回合。</p></div>
+<div class="field"><div class="caption">Tactics</div><p class="prose">敌人回合结束时，每个已警戒的敌人公开下一步：从射手到目标画一条红色瞄准线，头顶标出目标名和当前命中率；手雷显示红色爆炸区。敌人只能执行已声明的射击，外加警戒射击和反应射击。目标离开视线、躲进烟雾，或射手被压制、被击杀，这一枪作废，瞄准线显示为断开。命中率由瞄准、距离、掩体、侧翼、烟雾、压制、涉水共同决定，开火前展示分解。未命中的子弹是真实弹道，会继续飞向身后的掩体、油桶或其他单位。士气会因同伴倒下、被侧翼、受伤、被压制、军官阵亡而下降，崩溃后逃跑或举手投降。压制为 −30 命中、取消已声明射击，移动会触发反应射击。六个兵种：突击、狙击、重装、医疗、侦察、爆破。</p></div>
+<div class="field"><div class="caption">Controls</div><p class="prose">左键点格移动或选择。WASD 平移镜头，Q/E 旋转，滚轮缩放。1 到 7 选择技能：开火、警戒、装填、投掷物、卧倒、医疗包、兵种技能。Tab 切目标，Enter 或 Space 确认，Backspace 或 End 结束回合，Esc 取消。自动演示 60 秒，键鼠注入 40 秒。外观对比的正权重是三个样例里最高的。</p></div>
+<div class="field"><div class="caption">Rubric</div><p class="prose">7 组、49 条。launch_and_presentation 10 条，负权重 −28。attract_mode 12 条，正权重 +27。操作 6 条。战术呈现 8 条，正权重 +16。与标准答案的动作对比 2 条。外观对比 10 条，正权重 +34。外观惩罚 1 条。</p></div>
+<div class="field"><div class="caption">Runs</div><p class="prose">0.2346 与 0.2469，81 分权重里拿到 20 分。提交的是原始的二维俯视网格，由未贴图的矩形和彩色方块组成，缺少要求的三维画面、流畅动画和人形角色。回合推进、PLAYER TURN / ENEMY TURN 切换拿到了分。外观和人形角色被判未做到，自动演示的推进和回合切换被判做到。</p></div>
+</div></article></div></details>
+<details class="fold"><summary>评测</summary><div class="fold-body"><article class="card problem"><div class="source head-title">四段录屏与锁定的裁判</div><div class="fields">
+<div class="field"><div class="caption">Pipeline</div><p class="prose">交付目录是 /app/output/project/ 下的完整 C++ 工程，以及 /app/output/build/Linux/ 下可独立运行的打包版。智能体 4 小时，验证器 90 分钟。启动为 1280×720、Vulkan、Xvfb、固定时间步 30 帧，带 -autoplay 即为自动演示。录屏四段：自动演示（NOCTURNE 180 秒，另两个 60 秒）；两段无输入基线，各约 20 到 40 秒；一段脚本化键鼠，约 40 到 48 秒。有输入片段与无输入片段的画面差，必须明显大于两次无输入片段彼此的差，否则记 0 分。视觉模型按细则逐条判定，每条命中都要给出片段名和时间点。正权重加分，负权重扣分。0 到 1 的连续值写入 reward.txt，逐项结果写入 details.json，人可读结论写入 judge_report.md。</p></div>
+<div class="field"><div class="caption">Judge</div><p class="prose">gemini-3.1-pro-preview 是视频裁判模型，不是验证器本身。验证器负责构建、启动、录屏、输入门控、剪片、调用裁判和写奖励，三个样例与全部量产任务用的是同一份代码。核对交付批次中 500 个任务的验证器配置，500/500 都是这一模型、3 票、温度 0.7。三个样例是同一模型，保留更早期的 5 票、温度 1.0。锁定这个模型，是为了让 1,625 个任务的分数可以比较：评分细则、标准答案录屏，以及「标准答案应接近 1、空输出必须为 0」的质检，都在同一个裁判下校准。换模型要整批重跑。更新的模型用于质检和复核，不用于正式打分。</p></div>
+</div></article></div></details>
+</main></body></html>
