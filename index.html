@@ -2656,5 +2656,14 @@ if (window.markNav) window.markNav();
   });
 })();
 </script>
+<script>
+(function () {
+  var visitsHit = "";
+  if (document.documentElement.getAttribute("data-static") !== "1" || !visitsHit) return;
+  try {
+    (new Image()).src = visitsHit + (visitsHit.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now();
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
